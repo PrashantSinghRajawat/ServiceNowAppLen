@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_choice_set field="runtime_type" table="x_1433041_applens_runtime_tech">
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>d533a158502b4465aac35cd4e5d7efb8</sys_id>
+      <name>x_1433041_applens_runtime_tech</name>
+      <element>runtime_type</element>
+      <label>Java / JDK</label>
+      <value>java</value>
+      <sequence>0</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>f7e37921860e49bb852c9ed6fbe5e319</sys_id>
+      <name>x_1433041_applens_runtime_tech</name>
+      <element>runtime_type</element>
+      <label>Node.js</label>
+      <value>nodejs</value>
+      <sequence>1</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>ed785c1c013543d6af0f342aa3901a20</sys_id>
+      <name>x_1433041_applens_runtime_tech</name>
+      <element>runtime_type</element>
+      <label>Python</label>
+      <value>python</value>
+      <sequence>2</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>bd268cf72a11423487d11b7ffb13daef</sys_id>
+      <name>x_1433041_applens_runtime_tech</name>
+      <element>runtime_type</element>
+      <label>.NET / .NET Core</label>
+      <value>dotnet</value>
+      <sequence>3</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>3c8b4c26013746cc98d1e363b8984d3d</sys_id>
+      <name>x_1433041_applens_runtime_tech</name>
+      <element>runtime_type</element>
+      <label>Ruby</label>
+      <value>ruby</value>
+      <sequence>4</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>965feaa8669e42aeb30d5d647712541e</sys_id>
+      <name>x_1433041_applens_runtime_tech</name>
+      <element>runtime_type</element>
+      <label>PHP</label>
+      <value>php</value>
+      <sequence>5</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>ba1938e3cb534ad9a4a93ca354c4fb01</sys_id>
+      <name>x_1433041_applens_runtime_tech</name>
+      <element>runtime_type</element>
+      <label>Apache HTTP</label>
+      <value>apache</value>
+      <sequence>6</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>3c096d0248ea4fd9a9f0e9a9c541b05b</sys_id>
+      <name>x_1433041_applens_runtime_tech</name>
+      <element>runtime_type</element>
+      <label>Apache Tomcat</label>
+      <value>tomcat</value>
+      <sequence>7</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>226e9a8ce9564256b26573295e1f4cee</sys_id>
+      <name>x_1433041_applens_runtime_tech</name>
+      <element>runtime_type</element>
+      <label>Nginx</label>
+      <value>nginx</value>
+      <sequence>8</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>8931797680b54b1b82c260c1296e0869</sys_id>
+      <name>x_1433041_applens_runtime_tech</name>
+      <element>runtime_type</element>
+      <label>IIS</label>
+      <value>iis</value>
+      <sequence>9</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>4fa6f4a7f3764796ba488e60266df65f</sys_id>
+      <name>x_1433041_applens_runtime_tech</name>
+      <element>runtime_type</element>
+      <label>Docker</label>
+      <value>docker</value>
+      <sequence>10</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>dde048d9842e4a1fa6eaaee84f47e365</sys_id>
+      <name>x_1433041_applens_runtime_tech</name>
+      <element>runtime_type</element>
+      <label>Kubernetes</label>
+      <value>kubernetes</value>
+      <sequence>11</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>e1154bc2ff734666a034c0df43a64d45</sys_id>
+      <name>x_1433041_applens_runtime_tech</name>
+      <element>runtime_type</element>
+      <label>Other</label>
+      <value>other</value>
+      <sequence>12</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice_set action="INSERT_OR_UPDATE">
+      <sys_id>7711227395534472a870b09052845298</sys_id>
+      <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+      <name>x_1433041_applens_runtime_tech</name>
+      <element>runtime_type</element>
+    </sys_choice_set>
+  </sys_choice_set>
+</record_update>

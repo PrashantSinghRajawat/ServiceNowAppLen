@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_choice_set field="validation_status" table="x_1433041_applens_ci_relationship">
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>42b8998655ca447ea20fa3312ed61ede</sys_id>
+      <name>x_1433041_applens_ci_relationship</name>
+      <element>validation_status</element>
+      <label>Pending</label>
+      <value>pending</value>
+      <sequence>0</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>8d2b3f7769564a7ebb35251678ec4bc5</sys_id>
+      <name>x_1433041_applens_ci_relationship</name>
+      <element>validation_status</element>
+      <label>Validated</label>
+      <value>validated</value>
+      <sequence>1</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>12c29acb2f67441f848bf2a692e4e0f2</sys_id>
+      <name>x_1433041_applens_ci_relationship</name>
+      <element>validation_status</element>
+      <label>Rejected</label>
+      <value>rejected</value>
+      <sequence>2</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>93e051483740435e8da891690cb911d0</sys_id>
+      <name>x_1433041_applens_ci_relationship</name>
+      <element>validation_status</element>
+      <label>Expired</label>
+      <value>expired</value>
+      <sequence>3</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice_set action="INSERT_OR_UPDATE">
+      <sys_id>044cb0b2bfac40668d81e4cd57f614b6</sys_id>
+      <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+      <name>x_1433041_applens_ci_relationship</name>
+      <element>validation_status</element>
+    </sys_choice_set>
+  </sys_choice_set>
+</record_update>

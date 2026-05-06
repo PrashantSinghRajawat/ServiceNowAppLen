@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_index">
+  <sys_index action="INSERT_OR_UPDATE">
+    <sys_id>e21300ec8f6349af8587c104d2eb8c4f</sys_id>
+    <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+    <sys_update_name>sys_index_e21300ec8f6349af8587c104d2eb8c4f</sys_update_name>
+    <col_name_string>issue_type</col_name_string>
+    <index_col_name>742f9b9d920248db8cba922a279d0a05</index_col_name>
+    <index_name>idx_issue_type</index_name>
+    <logical_table_name>x_1433041_applens_discovery_gap</logical_table_name>
+    <unique_index>false</unique_index>
+  </sys_index>
+</record_update>

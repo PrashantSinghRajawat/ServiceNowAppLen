@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_index">
+  <sys_index action="INSERT_OR_UPDATE">
+    <sys_id>8dd80262acf84c4fa36603297caacb07</sys_id>
+    <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+    <sys_update_name>sys_index_8dd80262acf84c4fa36603297caacb07</sys_update_name>
+    <col_name_string>impact_level</col_name_string>
+    <index_col_name>d571eb7f01ca415390d989a002049938</index_col_name>
+    <index_name>idx_impact_level</index_name>
+    <logical_table_name>x_1433041_applens_risk_finding</logical_table_name>
+    <unique_index>false</unique_index>
+  </sys_index>
+</record_update>

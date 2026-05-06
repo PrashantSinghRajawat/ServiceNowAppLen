@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_choice_set field="impact_level" table="x_1433041_applens_risk_finding">
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>1b4ea211befa4beba023261cfcde3e22</sys_id>
+      <name>x_1433041_applens_risk_finding</name>
+      <element>impact_level</element>
+      <label>Critical</label>
+      <value>critical</value>
+      <sequence>0</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>409a7cefd067466ea978796f903eddd8</sys_id>
+      <name>x_1433041_applens_risk_finding</name>
+      <element>impact_level</element>
+      <label>High</label>
+      <value>high</value>
+      <sequence>1</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>2d2ff9fb6963478cbe4dd5bea284a79a</sys_id>
+      <name>x_1433041_applens_risk_finding</name>
+      <element>impact_level</element>
+      <label>Medium</label>
+      <value>medium</value>
+      <sequence>2</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>093d4ad8a4f24d6f866b3cc58a097260</sys_id>
+      <name>x_1433041_applens_risk_finding</name>
+      <element>impact_level</element>
+      <label>Low</label>
+      <value>low</value>
+      <sequence>3</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>37390b98078a41209f440d48f01c6d7f</sys_id>
+      <name>x_1433041_applens_risk_finding</name>
+      <element>impact_level</element>
+      <label>Negligible</label>
+      <value>negligible</value>
+      <sequence>4</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice_set action="INSERT_OR_UPDATE">
+      <sys_id>aa762615a448435db04ad554ef74d9b9</sys_id>
+      <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+      <name>x_1433041_applens_risk_finding</name>
+      <element>impact_level</element>
+    </sys_choice_set>
+  </sys_choice_set>
+</record_update>

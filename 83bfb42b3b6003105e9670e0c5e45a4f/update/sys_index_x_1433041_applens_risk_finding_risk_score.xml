@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_index">
+  <sys_index action="INSERT_OR_UPDATE">
+    <sys_id>4952f3931089488dbdc9f853e18ff350</sys_id>
+    <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+    <sys_update_name>sys_index_4952f3931089488dbdc9f853e18ff350</sys_update_name>
+    <col_name_string>risk_score</col_name_string>
+    <index_col_name>2b5f23abcaed4f19b780dcec716f4cff</index_col_name>
+    <index_name>idx_risk_score</index_name>
+    <logical_table_name>x_1433041_applens_risk_finding</logical_table_name>
+    <unique_index>false</unique_index>
+  </sys_index>
+</record_update>

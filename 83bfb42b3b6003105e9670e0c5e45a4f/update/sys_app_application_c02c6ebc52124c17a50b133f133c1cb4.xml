@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_app_application">
+  <sys_app_application action="INSERT_OR_UPDATE">
+    <sys_id>c02c6ebc52124c17a50b133f133c1cb4</sys_id>
+    <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+    <sys_update_name>sys_app_application_c02c6ebc52124c17a50b133f133c1cb4</sys_update_name>
+    <active>true</active>
+    <category/>
+    <description>Operational intelligence, governance, analytics, and CMDB quality insights</description>
+    <device_type>browser</device_type>
+    <hint>CMDB Intelligence &amp; Discovery Insights Platform</hint>
+    <name/>
+    <order>200</order>
+    <roles/>
+    <title>AppLens Intelligence</title>
+  </sys_app_application>
+</record_update>

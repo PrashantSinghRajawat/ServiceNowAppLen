@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_choice_set field="risk_level" table="x_1433041_applens_runtime_tech">
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>bc8d3ed060164977ba75791d341542e8</sys_id>
+      <name>x_1433041_applens_runtime_tech</name>
+      <element>risk_level</element>
+      <label>Critical</label>
+      <value>critical</value>
+      <sequence>0</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>98940a69d2be43c386e95277abe729a5</sys_id>
+      <name>x_1433041_applens_runtime_tech</name>
+      <element>risk_level</element>
+      <label>High</label>
+      <value>high</value>
+      <sequence>1</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>6ab821843bdf402b8d4246252f2cda45</sys_id>
+      <name>x_1433041_applens_runtime_tech</name>
+      <element>risk_level</element>
+      <label>Medium</label>
+      <value>medium</value>
+      <sequence>2</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>939c7f7f6a1841d4a8fa9e3b68c708f1</sys_id>
+      <name>x_1433041_applens_runtime_tech</name>
+      <element>risk_level</element>
+      <label>Low</label>
+      <value>low</value>
+      <sequence>3</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice_set action="INSERT_OR_UPDATE">
+      <sys_id>8b42ffc04f424f5ea4db0a8667d16ecd</sys_id>
+      <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+      <name>x_1433041_applens_runtime_tech</name>
+      <element>risk_level</element>
+    </sys_choice_set>
+  </sys_choice_set>
+</record_update>

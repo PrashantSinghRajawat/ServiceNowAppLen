@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_choice_set field="risk_category" table="x_1433041_applens_risk_finding">
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>a896db3821aa4b53bcee8bd3ab53bce2</sys_id>
+      <name>x_1433041_applens_risk_finding</name>
+      <element>risk_category</element>
+      <label>Availability</label>
+      <value>availability</value>
+      <sequence>0</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>346788b32fca41abaa4a0e4fdb3164e7</sys_id>
+      <name>x_1433041_applens_risk_finding</name>
+      <element>risk_category</element>
+      <label>Security</label>
+      <value>security</value>
+      <sequence>1</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>a644806f450c4a90a9dfb408b7d7c16d</sys_id>
+      <name>x_1433041_applens_risk_finding</name>
+      <element>risk_category</element>
+      <label>Compliance</label>
+      <value>compliance</value>
+      <sequence>2</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>058b909819c24919a2aee78eaca137d5</sys_id>
+      <name>x_1433041_applens_risk_finding</name>
+      <element>risk_category</element>
+      <label>Operational</label>
+      <value>operational</value>
+      <sequence>3</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>defb92632e284251afd55018e6f5f692</sys_id>
+      <name>x_1433041_applens_risk_finding</name>
+      <element>risk_category</element>
+      <label>Financial</label>
+      <value>financial</value>
+      <sequence>4</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice_set action="INSERT_OR_UPDATE">
+      <sys_id>3aaba4f47b034a4f89c5078d39bbdfce</sys_id>
+      <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+      <name>x_1433041_applens_risk_finding</name>
+      <element>risk_category</element>
+    </sys_choice_set>
+  </sys_choice_set>
+</record_update>

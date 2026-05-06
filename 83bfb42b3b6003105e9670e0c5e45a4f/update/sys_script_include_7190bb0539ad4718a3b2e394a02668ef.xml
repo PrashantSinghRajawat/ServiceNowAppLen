@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+  <sys_script_include action="INSERT_OR_UPDATE">
+    <sys_id>7190bb0539ad4718a3b2e394a02668ef</sys_id>
+    <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+    <sys_update_name>sys_script_include_7190bb0539ad4718a3b2e394a02668ef</sys_update_name>
+    <access>package_private</access>
+    <active>true</active>
+    <api_name>x_1433041_applens.IntelligenceDashboardService</api_name>
+    <caller_access/>
+    <client_callable>true</client_callable>
+    <description>Client-callable service providing dashboard metrics, recent scan history, and risk distribution data for the AppLens Intelligence Dashboard.</description>
+    <mobile_callable>false</mobile_callable>
+    <name>IntelligenceDashboardService</name>
+    <sandbox_callable>false</sandbox_callable>
+    <script><![CDATA[var IntelligenceDashboardService = Class.create();
+IntelligenceDashboardService.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+
+  getDashboardMetrics: function () {
+    var metrics = {};
+
+    // Total applications tracked
+    var appCount = new GlideAggregate('x_1433041_applens_app_intelligence');
+    appCount.addAggregate('COUNT');
+    appCount.query();
+    metrics.totalApplications = appCount.next() ? parseInt(appCount.getAggregate('COUNT')) : 0;
+
+    // Stale CI count
+    var staleCount = new GlideAggregate('x_1433041_applens_app_intelligence');
+    staleCount.addQuery('stale_indicator', true);
+    staleCount.addAggregate('COUNT');
+    staleCount.query();
+    metrics.staleCIs = staleCount.next() ? parseInt(staleCount.getAggregate('COUNT')) : 0;
+
+    // Shadow IT count
+    var shadowCount = new GlideAggregate('x_1433041_applens_app_intelligence');
+    shadowCount.addQuery('shadow_it_indicator', true);
+    shadowCount.addAggregate('COUNT');
+    shadowCount.query();
+    metrics.shadowIT = shadowCount.next() ? parseInt(shadowCount.getAggregate('COUNT')) : 0;
+
+    // Open governance findings
+    var govCount = new GlideAggregate('x_1433041_applens_governance');
+    govCount.addQuery('resolved', false);
+    govCount.addAggregate('COUNT');
+    govCount.query();
+    metrics.openGovernanceFindings = govCount.next() ? parseInt(govCount.getAggregate('COUNT')) : 0;
+
+    // Critical risk findings
+    var riskCount = new GlideAggregate('x_1433041_applens_risk_finding');
+    riskCount.addQuery('impact_level', 'IN', 'critical,high');
+    riskCount.addAggregate('COUNT');
+    riskCount.query();
+    metrics.highRiskFindings = riskCount.next() ? parseInt(riskCount.getAggregate('COUNT')) : 0;
+
+    // Unsupported runtimes
+    var unsupported = new GlideAggregate('x_1433041_applens_runtime_tech');
+    unsupported.addQuery('support_status', 'IN', 'end_of_support,end_of_life');
+    unsupported.addAggregate('COUNT');
+    unsupported.query();
+    metrics.unsupportedRuntimes = unsupported.next() ? parseInt(unsupported.getAggregate('COUNT')) : 0;
+
+    // Discovery gaps
+    var gapCount = new GlideAggregate('x_1433041_applens_discovery_gap');
+    gapCount.addQuery('status', 'open');
+    gapCount.addAggregate('COUNT');
+    gapCount.query();
+    metrics.discoveryGaps = gapCount.next() ? parseInt(gapCount.getAggregate('COUNT')) : 0;
+
+    // Average risk score
+    var avgRisk = new GlideAggregate('x_1433041_applens_app_intelligence');
+    avgRisk.addAggregate('AVG', 'risk_score');
+    avgRisk.query();
+    metrics.averageRiskScore = avgRisk.next() ? Math.round(parseFloat(avgRisk.getAggregate('AVG', 'risk_score')) || 0) : 0;
+
+    // Average health score
+    var avgHealth = new GlideAggregate('x_1433041_applens_app_intelligence');
+    avgHealth.addAggregate('AVG', 'health_score');
+    avgHealth.query();
+    metrics.averageHealthScore = avgHealth.next() ? Math.round(parseFloat(avgHealth.getAggregate('AVG', 'health_score')) || 0) : 0;
+
+    return JSON.stringify(metrics);
+  },
+
+  getRecentScans: function () {
+    var scans = [];
+    var gr = new GlideRecord('x_1433041_applens_scan_history');
+    gr.orderByDesc('started_on');
+    gr.setLimit(10);
+    gr.query();
+
+    while (gr.next()) {
+      scans.push({
+        sys_id: gr.getUniqueValue(),
+        scan_type: gr.getDisplayValue('scan_type'),
+        started_on: gr.getDisplayValue('started_on'),
+        status: gr.getDisplayValue('status'),
+        findings_created: gr.getValue('findings_created'),
+        duration: gr.getDisplayValue('duration')
+      });
+    }
+
+    return JSON.stringify(scans);
+  },
+
+  getRiskDistribution: function () {
+    var distribution = { critical: 0, high: 0, medium: 0, low: 0, negligible: 0 };
+    var gr = new GlideAggregate('x_1433041_applens_risk_finding');
+    gr.addAggregate('COUNT');
+    gr.groupBy('impact_level');
+    gr.query();
+
+    while (gr.next()) {
+      var level = gr.getValue('impact_level');
+      distribution[level] = parseInt(gr.getAggregate('COUNT'));
+    }
+
+    return JSON.stringify(distribution);
+  },
+
+  type: 'IntelligenceDashboardService'
+});
+]]></script>
+    <sys_policy/>
+  </sys_script_include>
+</record_update>

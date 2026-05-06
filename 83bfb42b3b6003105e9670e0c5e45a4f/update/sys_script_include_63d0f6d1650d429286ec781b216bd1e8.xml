@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+  <sys_script_include action="INSERT_OR_UPDATE">
+    <sys_id>63d0f6d1650d429286ec781b216bd1e8</sys_id>
+    <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+    <sys_update_name>sys_script_include_63d0f6d1650d429286ec781b216bd1e8</sys_update_name>
+    <access>package_private</access>
+    <active>true</active>
+    <api_name>x_1433041_applens.RiskScoringEngine</api_name>
+    <caller_access/>
+    <client_callable>false</client_callable>
+    <description>Operational Risk Scoring Engine. Calculates dynamic risk scores based on staleness, unsupported software, missing ownership, dependency count, and incident trends.</description>
+    <mobile_callable>false</mobile_callable>
+    <name>RiskScoringEngine</name>
+    <sandbox_callable>false</sandbox_callable>
+    <script><![CDATA[var RiskScoringEngine = Class.create();
+RiskScoringEngine.prototype = {
+  initialize: function () {
+    this.config = new AppLensConfigurationUtil();
+    this.weights = this.config.getRiskWeights();
+  },
+
+  calculateRiskForCI: function (ciSysId) {
+    var score = 0;
+    var reasons = [];
+
+    // Check staleness
+    var ci = new GlideRecord('cmdb_ci');
+    if (!ci.get(ciSysId)) return { score: 0, reasons: ['CI not found'] };
+
+    var threshold = new GlideDateTime();
+    threshold.addDaysLocalTime(-this.config.getStaleThresholdDays());
+    if (ci.getValue('sys_updated_on') < threshold.toString()) {
+      score += this.weights.stale;
+      reasons.push('Stale data detected');
+    }
+
+    // Check ownership
+    if (!ci.getValue('owned_by')) {
+      score += this.weights.noOwner;
+      reasons.push('Missing ownership');
+    }
+
+    // Check for unsupported runtimes
+    var runtime = new GlideRecord('x_1433041_applens_runtime_tech');
+    runtime.addQuery('ci', ciSysId);
+    runtime.addQuery('support_status', 'IN', 'end_of_support,end_of_life');
+    runtime.query();
+    if (runtime.hasNext()) {
+      score += this.weights.unsupported;
+      reasons.push('Unsupported runtime detected');
+    }
+
+    // Check dependency count
+    var deps = new GlideAggregate('x_1433041_applens_ci_relationship');
+    deps.addQuery('source_ci', ciSysId);
+    deps.addAggregate('COUNT');
+    deps.query();
+    var depCount = 0;
+    if (deps.next()) {
+      depCount = parseInt(deps.getAggregate('COUNT'));
+    }
+    if (depCount > 10) {
+      score += this.weights.dependencies;
+      reasons.push('Excessive dependencies (' + depCount + ')');
+    }
+
+    // Check recent incident trend
+    var incidents = new GlideAggregate('incident');
+    incidents.addQuery('cmdb_ci', ciSysId);
+    var thirtyDaysAgo = new GlideDateTime();
+    thirtyDaysAgo.addDaysLocalTime(-30);
+    incidents.addQuery('opened_at', '>', thirtyDaysAgo);
+    incidents.addAggregate('COUNT');
+    incidents.query();
+    var incidentCount = 0;
+    if (incidents.next()) {
+      incidentCount = parseInt(incidents.getAggregate('COUNT'));
+    }
+    if (incidentCount > 3) {
+      score += this.weights.incidents;
+      reasons.push('High incident trend (' + incidentCount + ' in 30 days)');
+    }
+
+    // Cap at 100
+    score = Math.min(score, 100);
+
+    return {
+      score: score,
+      reasons: reasons,
+      impactLevel: this._getImpactLevel(score)
+    };
+  },
+
+  runBatchScoring: function () {
+    gs.info('AppLens: Starting Risk Scoring batch');
+    var findingsCreated = 0;
+    var gr = new GlideRecord('cmdb_ci');
+    gr.addActiveQuery();
+    gr.setLimit(this.config.getScanBatchSize());
+    gr.query();
+
+    while (gr.next()) {
+      if (!this.config.isClassIncluded(gr.getValue('sys_class_name'))) continue;
+      var result = this.calculateRiskForCI(gr.getUniqueValue());
+      if (result.score > 30) {
+        this._createOrUpdateRiskFinding(gr.getUniqueValue(), result);
+        findingsCreated++;
+      }
+    }
+
+    gs.info('AppLens: Risk Scoring complete. Findings: ' + findingsCreated);
+    return findingsCreated;
+  },
+
+  _getImpactLevel: function (score) {
+    if (score >= 80) return 'critical';
+    if (score >= 60) return 'high';
+    if (score >= 40) return 'medium';
+    if (score >= 20) return 'low';
+    return 'negligible';
+  },
+
+  _createOrUpdateRiskFinding: function (ciSysId, result) {
+    var existing = new GlideRecord('x_1433041_applens_risk_finding');
+    existing.addQuery('ci', ciSysId);
+    existing.addQuery('risk_type', 'stale_data');
+    existing.query();
+
+    var finding;
+    if (existing.next()) {
+      finding = existing;
+    } else {
+      finding = new GlideRecord('x_1433041_applens_risk_finding');
+      finding.initialize();
+      finding.setValue('ci', ciSysId);
+      finding.setValue('risk_type', result.reasons.length > 0 ? 'stale_data' : 'stale_data');
+    }
+
+    finding.setValue('risk_score', result.score);
+    finding.setValue('impact_level', result.impactLevel);
+    finding.setValue('detected_reason', result.reasons.join('; '));
+    finding.setValue('mitigation_recommendation', 'Review and address identified risk factors.');
+
+    if (existing.isValidRecord()) {
+      finding.update();
+    } else {
+      finding.insert();
+    }
+  },
+
+  type: 'RiskScoringEngine'
+};
+]]></script>
+    <sys_policy/>
+  </sys_script_include>
+</record_update>

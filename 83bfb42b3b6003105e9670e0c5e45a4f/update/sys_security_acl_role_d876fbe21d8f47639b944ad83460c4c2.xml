@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+  <sys_security_acl_role action="INSERT_OR_UPDATE">
+    <sys_id>d876fbe21d8f47639b944ad83460c4c2</sys_id>
+    <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+    <sys_update_name>sys_security_acl_role_d876fbe21d8f47639b944ad83460c4c2</sys_update_name>
+    <sys_security_acl>21ce1c0c8b6445128a293c2c74f87e55</sys_security_acl>
+    <sys_user_role name="x_1433041_applens.admin">0a605a8c78ca4f9c893d7d02f7361875</sys_user_role>
+  </sys_security_acl_role>
+</record_update>

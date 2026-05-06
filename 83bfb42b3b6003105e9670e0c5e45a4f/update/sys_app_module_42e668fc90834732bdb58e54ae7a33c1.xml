@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_app_module">
+  <sys_app_module action="INSERT_OR_UPDATE">
+    <sys_id>42e668fc90834732bdb58e54ae7a33c1</sys_id>
+    <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+    <sys_update_name>sys_app_module_42e668fc90834732bdb58e54ae7a33c1</sys_update_name>
+    <active>true</active>
+    <application>c02c6ebc52124c17a50b133f133c1cb4</application>
+    <link_type>LIST</link_type>
+    <name>x_1433041_applens_runtime_tech</name>
+    <order>300</order>
+    <title>Runtime Inventory</title>
+  </sys_app_module>
+</record_update>

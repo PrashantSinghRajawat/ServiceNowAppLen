@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+  <sys_script_include action="INSERT_OR_UPDATE">
+    <sys_id>5374a0374c004045917639d51d7aa801</sys_id>
+    <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+    <sys_update_name>sys_script_include_5374a0374c004045917639d51d7aa801</sys_update_name>
+    <access>package_private</access>
+    <active>true</active>
+    <api_name>x_1433041_applens.AppLensConfigurationUtil</api_name>
+    <caller_access/>
+    <client_callable>false</client_callable>
+    <description>Configuration utility for AppLens platform. Provides centralized access to scan thresholds, risk scoring weights, batch sizes, and CI class inclusion/exclusion settings.</description>
+    <mobile_callable>false</mobile_callable>
+    <name>AppLensConfigurationUtil</name>
+    <sandbox_callable>false</sandbox_callable>
+    <script><![CDATA[var AppLensConfigurationUtil = Class.create();
+AppLensConfigurationUtil.prototype = {
+  initialize: function () {
+    this.STALE_THRESHOLD_DAYS = 90;
+    this.RISK_WEIGHT_STALE = 20;
+    this.RISK_WEIGHT_UNSUPPORTED = 25;
+    this.RISK_WEIGHT_NO_OWNER = 15;
+    this.RISK_WEIGHT_CRITICALITY = 20;
+    this.RISK_WEIGHT_DEPENDENCIES = 10;
+    this.RISK_WEIGHT_INCIDENTS = 10;
+    this.SCAN_BATCH_SIZE = 500;
+    this.MAX_RELATIONSHIP_DEPTH = 5;
+  },
+
+  getStaleThresholdDays: function () {
+    return parseInt(gs.getProperty('x_1433041_applens.stale_threshold_days', this.STALE_THRESHOLD_DAYS));
+  },
+
+  getScanBatchSize: function () {
+    return parseInt(gs.getProperty('x_1433041_applens.scan_batch_size', this.SCAN_BATCH_SIZE));
+  },
+
+  getMaxRelationshipDepth: function () {
+    return parseInt(gs.getProperty('x_1433041_applens.max_relationship_depth', this.MAX_RELATIONSHIP_DEPTH));
+  },
+
+  getRiskWeights: function () {
+    return {
+      stale: parseInt(gs.getProperty('x_1433041_applens.risk_weight_stale', this.RISK_WEIGHT_STALE)),
+      unsupported: parseInt(gs.getProperty('x_1433041_applens.risk_weight_unsupported', this.RISK_WEIGHT_UNSUPPORTED)),
+      noOwner: parseInt(gs.getProperty('x_1433041_applens.risk_weight_no_owner', this.RISK_WEIGHT_NO_OWNER)),
+      criticality: parseInt(gs.getProperty('x_1433041_applens.risk_weight_criticality', this.RISK_WEIGHT_CRITICALITY)),
+      dependencies: parseInt(gs.getProperty('x_1433041_applens.risk_weight_dependencies', this.RISK_WEIGHT_DEPENDENCIES)),
+      incidents: parseInt(gs.getProperty('x_1433041_applens.risk_weight_incidents', this.RISK_WEIGHT_INCIDENTS))
+    };
+  },
+
+  isClassIncluded: function (className) {
+    var excluded = gs.getProperty('x_1433041_applens.excluded_classes', '');
+    if (!excluded) return true;
+    var excludedList = excluded.split(',');
+    for (var i = 0; i < excludedList.length; i++) {
+      if (excludedList[i].trim() === className) return false;
+    }
+    return true;
+  },
+
+  type: 'AppLensConfigurationUtil'
+};
+]]></script>
+    <sys_policy/>
+  </sys_script_include>
+</record_update>

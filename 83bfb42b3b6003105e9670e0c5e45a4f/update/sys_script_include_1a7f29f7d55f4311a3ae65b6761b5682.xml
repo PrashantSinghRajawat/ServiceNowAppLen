@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+  <sys_script_include action="INSERT_OR_UPDATE">
+    <sys_id>1a7f29f7d55f4311a3ae65b6761b5682</sys_id>
+    <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+    <sys_update_name>sys_script_include_1a7f29f7d55f4311a3ae65b6761b5682</sys_update_name>
+    <access>package_private</access>
+    <active>true</active>
+    <api_name>x_1433041_applens.GovernanceScanner</api_name>
+    <caller_access/>
+    <client_callable>false</client_callable>
+    <description>CMDB Governance Scanner. Detects missing owners, stale CIs, orphaned applications, incomplete metadata, and other governance violations in the CMDB.</description>
+    <mobile_callable>false</mobile_callable>
+    <name>GovernanceScanner</name>
+    <sandbox_callable>false</sandbox_callable>
+    <script><![CDATA[var GovernanceScanner = Class.create();
+GovernanceScanner.prototype = {
+  initialize: function () {
+    this.config = new AppLensConfigurationUtil();
+    this.findingsCreated = 0;
+  },
+
+  runFullScan: function () {
+    gs.info('AppLens: Starting Governance Scan');
+    this.findingsCreated = 0;
+
+    this._scanMissingOwners();
+    this._scanStaleCIs();
+    this._scanOrphanedApplications();
+    this._scanIncompleteMetadata();
+
+    gs.info('AppLens: Governance Scan complete. Findings: ' + this.findingsCreated);
+    return this.findingsCreated;
+  },
+
+  _scanMissingOwners: function () {
+    var gr = new GlideRecord('cmdb_ci');
+    gr.addNullQuery('owned_by');
+    gr.addActiveQuery();
+    gr.setLimit(this.config.getScanBatchSize());
+    gr.query();
+
+    while (gr.next()) {
+      if (!this.config.isClassIncluded(gr.getValue('sys_class_name'))) continue;
+      this._createFinding(gr.getUniqueValue(), 'missing_owner', 'high',
+        'CI has no owner assigned: ' + gr.getDisplayValue(),
+        'Assign an owner to ensure accountability and governance compliance.');
+    }
+  },
+
+  _scanStaleCIs: function () {
+    var threshold = new GlideDateTime();
+    threshold.addDaysLocalTime(-this.config.getStaleThresholdDays());
+
+    var gr = new GlideRecord('cmdb_ci');
+    gr.addQuery('sys_updated_on', '<', threshold);
+    gr.addActiveQuery();
+    gr.setLimit(this.config.getScanBatchSize());
+    gr.query();
+
+    while (gr.next()) {
+      if (!this.config.isClassIncluded(gr.getValue('sys_class_name'))) continue;
+      this._createFinding(gr.getUniqueValue(), 'stale_ci', 'medium',
+        'CI has not been updated in ' + this.config.getStaleThresholdDays() + ' days: ' + gr.getDisplayValue(),
+        'Verify CI is still active or mark as retired.');
+    }
+  },
+
+  _scanOrphanedApplications: function () {
+    var gr = new GlideRecord('cmdb_ci_appl');
+    gr.addNullQuery('owned_by');
+    gr.addNullQuery('managed_by');
+    gr.addActiveQuery();
+    gr.setLimit(this.config.getScanBatchSize());
+    gr.query();
+
+    while (gr.next()) {
+      this._createFinding(gr.getUniqueValue(), 'orphaned_application', 'high',
+        'Application has no owner or manager: ' + gr.getDisplayValue(),
+        'Assign ownership to prevent shadow IT and governance gaps.');
+    }
+  },
+
+  _scanIncompleteMetadata: function () {
+    var gr = new GlideRecord('cmdb_ci');
+    gr.addNullQuery('short_description');
+    gr.addActiveQuery();
+    gr.setLimit(this.config.getScanBatchSize());
+    gr.query();
+
+    while (gr.next()) {
+      if (!this.config.isClassIncluded(gr.getValue('sys_class_name'))) continue;
+      this._createFinding(gr.getUniqueValue(), 'incomplete_metadata', 'low',
+        'CI is missing short description: ' + gr.getDisplayValue(),
+        'Add a meaningful description to improve discoverability and documentation.');
+    }
+  },
+
+  _createFinding: function (ciSysId, findingType, severity, description, recommendation) {
+    var existing = new GlideRecord('x_1433041_applens_governance');
+    existing.addQuery('ci', ciSysId);
+    existing.addQuery('finding_type', findingType);
+    existing.addQuery('resolved', false);
+    existing.query();
+
+    if (existing.hasNext()) return;
+
+    var finding = new GlideRecord('x_1433041_applens_governance');
+    finding.initialize();
+    finding.setValue('ci', ciSysId);
+    finding.setValue('finding_type', findingType);
+    finding.setValue('severity', severity);
+    finding.setValue('finding_description', description);
+    finding.setValue('remediation_recommendation', recommendation);
+    finding.setValue('detected_on', new GlideDateTime().toString());
+    finding.insert();
+    this.findingsCreated++;
+  },
+
+  type: 'GovernanceScanner'
+};
+]]></script>
+    <sys_policy/>
+  </sys_script_include>
+</record_update>

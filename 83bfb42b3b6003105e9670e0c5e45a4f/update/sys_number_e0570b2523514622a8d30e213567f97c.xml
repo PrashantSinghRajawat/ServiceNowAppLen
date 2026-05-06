@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_number">
+  <sys_number action="INSERT_OR_UPDATE">
+    <sys_id>e0570b2523514622a8d30e213567f97c</sys_id>
+    <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+    <sys_update_name>sys_number_e0570b2523514622a8d30e213567f97c</sys_update_name>
+    <category>x_1433041_applens_runtime_tech</category>
+    <maximum_digits>7</maximum_digits>
+    <number>1000</number>
+    <prefix>RUNT</prefix>
+  </sys_number>
+</record_update>

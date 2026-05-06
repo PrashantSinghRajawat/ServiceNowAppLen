@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_choice_set field="environment" table="x_1433041_applens_app_intelligence">
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>d83b6207417d42dd9331b48482034afb</sys_id>
+      <name>x_1433041_applens_app_intelligence</name>
+      <element>environment</element>
+      <label>Production</label>
+      <value>production</value>
+      <sequence>0</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>e8b52113d5c0432f8e58f974c8b4edad</sys_id>
+      <name>x_1433041_applens_app_intelligence</name>
+      <element>environment</element>
+      <label>Staging</label>
+      <value>staging</value>
+      <sequence>1</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>4008c11395a2464e825a95fd306a3b0f</sys_id>
+      <name>x_1433041_applens_app_intelligence</name>
+      <element>environment</element>
+      <label>Development</label>
+      <value>development</value>
+      <sequence>2</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>8139a8db5a5d4b9ebf54f9f3070760b7</sys_id>
+      <name>x_1433041_applens_app_intelligence</name>
+      <element>environment</element>
+      <label>Testing</label>
+      <value>testing</value>
+      <sequence>3</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>7b9713eed82543a98fbe534850bc7c15</sys_id>
+      <name>x_1433041_applens_app_intelligence</name>
+      <element>environment</element>
+      <label>Disaster Recovery</label>
+      <value>disaster_recovery</value>
+      <sequence>4</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice_set action="INSERT_OR_UPDATE">
+      <sys_id>040cbcedd5af46dabc9f4eef8670e6a7</sys_id>
+      <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+      <name>x_1433041_applens_app_intelligence</name>
+      <element>environment</element>
+    </sys_choice_set>
+  </sys_choice_set>
+</record_update>

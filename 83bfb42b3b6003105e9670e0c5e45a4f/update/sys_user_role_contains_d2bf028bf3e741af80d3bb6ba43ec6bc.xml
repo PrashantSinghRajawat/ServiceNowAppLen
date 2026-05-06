@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role_contains">
+  <sys_user_role_contains action="INSERT_OR_UPDATE">
+    <sys_id>d2bf028bf3e741af80d3bb6ba43ec6bc</sys_id>
+    <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+    <sys_update_name>sys_user_role_contains_d2bf028bf3e741af80d3bb6ba43ec6bc</sys_update_name>
+    <contains name="x_1433041_applens.analyst">a33af15a5d1240bd8b53f2c62492bc05</contains>
+    <role name="x_1433041_applens.operator">1352e31a249d4ba08e1850cc60a16727</role>
+  </sys_user_role_contains>
+</record_update>

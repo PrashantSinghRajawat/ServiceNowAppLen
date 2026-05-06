@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_choice_set field="criticality" table="x_1433041_applens_app_intelligence">
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>a4b7b85f5d4c4b9d845b65668506cfb8</sys_id>
+      <name>x_1433041_applens_app_intelligence</name>
+      <element>criticality</element>
+      <label>Critical</label>
+      <value>critical</value>
+      <sequence>0</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>dbc690170dfa48f8a4295d865d8ffe13</sys_id>
+      <name>x_1433041_applens_app_intelligence</name>
+      <element>criticality</element>
+      <label>High</label>
+      <value>high</value>
+      <sequence>1</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>9452ef8fa08d46048375c0e63f8d2d66</sys_id>
+      <name>x_1433041_applens_app_intelligence</name>
+      <element>criticality</element>
+      <label>Medium</label>
+      <value>medium</value>
+      <sequence>2</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>f8063ed1ef994e8cac81cb521402e794</sys_id>
+      <name>x_1433041_applens_app_intelligence</name>
+      <element>criticality</element>
+      <label>Low</label>
+      <value>low</value>
+      <sequence>3</sequence>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice_set action="INSERT_OR_UPDATE">
+      <sys_id>558f85b6cbbd4520bd4f916e220e9617</sys_id>
+      <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+      <name>x_1433041_applens_app_intelligence</name>
+      <element>criticality</element>
+    </sys_choice_set>
+  </sys_choice_set>
+</record_update>
