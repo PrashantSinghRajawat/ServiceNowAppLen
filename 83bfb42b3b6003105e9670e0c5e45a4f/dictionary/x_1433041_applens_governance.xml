@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element active="false" attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="9d390e14b5a94dccb6f76165883f650e" label="CMDB Governance Findings" name="x_1433041_applens_governance" text_index="true" type="collection">
+        <element choice="3" default="medium" label="Severity" mandatory="true" max_length="40" name="severity" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="High" sequence="1" value="high"/>
+                <element inactive_on_update="false" label="Critical" sequence="0" value="critical"/>
+                <element inactive_on_update="false" label="Medium" sequence="2" value="medium"/>
+                <element inactive_on_update="false" label="Informational" sequence="4" value="informational"/>
+                <element inactive_on_update="false" label="Low" sequence="3" value="low"/>
+            </choice>
+        </element>
+        <element label="Resolved On" max_length="40" name="resolved_on" type="glide_date_time"/>
+        <element label="Configuration Item" mandatory="true" max_length="32" name="ci" reference="cmdb_ci" type="reference"/>
+        <element label="Assigned To" max_length="32" name="assigned_to" reference="sys_user" type="reference"/>
+        <element label="Resolved" max_length="40" name="resolved" type="boolean"/>
+        <element label="Detected On" max_length="40" name="detected_on" type="glide_date_time"/>
+        <element choice="1" label="Finding Type" mandatory="true" max_length="40" name="finding_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Orphaned Application" sequence="4" value="orphaned_application"/>
+                <element inactive_on_update="false" label="Retired But Active" sequence="5" value="retired_but_active"/>
+                <element inactive_on_update="false" label="Duplicate CI" sequence="2" value="duplicate_ci"/>
+                <element inactive_on_update="false" label="Missing Owner" sequence="0" value="missing_owner"/>
+                <element inactive_on_update="false" label="No Business Service" sequence="8" value="no_business_service"/>
+                <element inactive_on_update="false" label="Stale CI" sequence="1" value="stale_ci"/>
+                <element inactive_on_update="false" label="Incomplete Metadata" sequence="6" value="incomplete_metadata"/>
+                <element inactive_on_update="false" label="Missing CI Class" sequence="7" value="missing_class"/>
+                <element inactive_on_update="false" label="Missing Relationship" sequence="3" value="missing_relationship"/>
+            </choice>
+        </element>
+        <element label="Finding Description" max_length="2000" name="finding_description" type="string"/>
+        <element label="Remediation Recommendation" max_length="2000" name="remediation_recommendation" type="string"/>
+        <index name="index">
+            <element name="assigned_to"/>
+        </index>
+        <index name="index2">
+            <element name="ci"/>
+        </index>
+        <index name="index3">
+            <element name="resolved"/>
+        </index>
+        <index name="index4">
+            <element name="severity"/>
+        </index>
+    </element>
+</database>

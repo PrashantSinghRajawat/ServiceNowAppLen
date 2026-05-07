@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element active="false" attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="ff70bfda82184425bbc6c40136d1fa20" label="Operational Risk Findings" name="x_1433041_applens_risk_finding" text_index="true" type="collection">
+        <element choice="1" label="Risk Type" mandatory="true" max_length="40" name="risk_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Outage History" sequence="6" value="outage_history"/>
+                <element inactive_on_update="false" label="Unsupported Software" sequence="1" value="unsupported_software"/>
+                <element inactive_on_update="false" label="Stale Data" sequence="0" value="stale_data"/>
+                <element inactive_on_update="false" label="Single Point of Failure" sequence="7" value="single_point_of_failure"/>
+                <element inactive_on_update="false" label="No Redundancy" sequence="8" value="no_redundancy"/>
+                <element inactive_on_update="false" label="Incident Trend" sequence="5" value="incident_trend"/>
+                <element inactive_on_update="false" label="Excessive Dependencies" sequence="4" value="excessive_dependencies"/>
+                <element inactive_on_update="false" label="High Criticality Exposure" sequence="3" value="high_criticality_exposure"/>
+                <element inactive_on_update="false" label="Missing Ownership" sequence="2" value="missing_ownership"/>
+            </choice>
+        </element>
+        <element default="0" label="Risk Score" mandatory="true" max_length="40" name="risk_score" type="integer"/>
+        <element label="Detected Reason" max_length="2000" name="detected_reason" type="string"/>
+        <element choice="1" label="Risk Category" max_length="40" name="risk_category" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Availability" sequence="0" value="availability"/>
+                <element inactive_on_update="false" label="Security" sequence="1" value="security"/>
+                <element inactive_on_update="false" label="Compliance" sequence="2" value="compliance"/>
+                <element inactive_on_update="false" label="Financial" sequence="4" value="financial"/>
+                <element inactive_on_update="false" label="Operational" sequence="3" value="operational"/>
+            </choice>
+        </element>
+        <element label="Mitigation Recommendation" max_length="2000" name="mitigation_recommendation" type="string"/>
+        <element label="Configuration Item" mandatory="true" max_length="32" name="ci" reference="cmdb_ci" type="reference"/>
+        <element choice="3" default="medium" label="Impact Level" max_length="40" name="impact_level" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Critical" sequence="0" value="critical"/>
+                <element inactive_on_update="false" label="Negligible" sequence="4" value="negligible"/>
+                <element inactive_on_update="false" label="High" sequence="1" value="high"/>
+                <element inactive_on_update="false" label="Low" sequence="3" value="low"/>
+                <element inactive_on_update="false" label="Medium" sequence="2" value="medium"/>
+            </choice>
+        </element>
+        <element label="Related Application" max_length="32" name="related_app" reference="x_1433041_applens_app_intelligence" type="reference"/>
+        <index name="index">
+            <element name="ci"/>
+        </index>
+        <index name="index2">
+            <element name="impact_level"/>
+        </index>
+        <index name="index3">
+            <element name="related_app"/>
+        </index>
+        <index name="index4">
+            <element name="risk_score"/>
+        </index>
+    </element>
+</database>

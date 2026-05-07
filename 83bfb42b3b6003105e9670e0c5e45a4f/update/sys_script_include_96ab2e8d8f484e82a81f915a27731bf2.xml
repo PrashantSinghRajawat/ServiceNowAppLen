@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_1433041_applens.RelationshipMapper</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Analyzes script content to map dependencies between entities (reads_from, writes_to, calls, etc.)</description>
+        <mobile_callable>false</mobile_callable>
+        <name>RelationshipMapper</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var RelationshipMapper = Class.create();
+RelationshipMapper.prototype = {
+    initialize: function() {},
+
+    mapAll: function(snapshotId) {
+        var total = 0;
+        total += this._mapScriptToTableRelationships(snapshotId);
+        total += this._mapFlowRelationships(snapshotId);
+
+        var snap = new GlideRecord('x_1433041_applens_snapshot');
+        if (snap.get(snapshotId)) {
+            snap.setValue('relationship_count', total);
+            snap.update();
+        }
+
+        return { total: total };
+    },
+
+    _mapScriptToTableRelationships: function(snapshotId) {
+        var count = 0;
+        var tables = this._getEntitiesByType(snapshotId, 'table');
+        var scripts = this._getEntitiesByType(snapshotId, 'script_include');
+
+        for (var i = 0; i < scripts.length; i++) {
+            var scriptSysId = scripts[i].entity_sys_id;
+            var scriptEntityId = scripts[i].sys_id;
+
+            var si = new GlideRecord('sys_script_include');
+            if (si.get(scriptSysId)) {
+                var scriptBody = si.getValue('script') || '';
+
+                for (var j = 0; j < tables.length; j++) {
+                    var tableName = tables[j].name;
+                    var tableEntityId = tables[j].sys_id;
+
+                    if (scriptBody.indexOf("'" + tableName + "'") > -1 || scriptBody.indexOf('"' + tableName + '"') > -1) {
+                        if (scriptBody.indexOf('.insert') > -1 || scriptBody.indexOf('.update') > -1 || scriptBody.indexOf('.deleteRecord') > -1) {
+                            this._createRelationship(scriptEntityId, tableEntityId, 'writes_to', snapshotId);
+                            count++;
+                        }
+                        if (scriptBody.indexOf('.query') > -1 || scriptBody.indexOf('.get') > -1) {
+                            this._createRelationship(scriptEntityId, tableEntityId, 'reads_from', snapshotId);
+                            count++;
+                        }
+                    }
+                }
+            }
+        }
+        return count;
+    },
+
+    _mapFlowRelationships: function(snapshotId) {
+        var count = 0;
+        var flows = this._getEntitiesByType(snapshotId, 'flow');
+        var tables = this._getEntitiesByType(snapshotId, 'table');
+
+        for (var i = 0; i < flows.length; i++) {
+            var flowSysId = flows[i].entity_sys_id;
+            var flowEntityId = flows[i].sys_id;
+
+            var fl = new GlideRecord('sys_hub_flow');
+            if (fl.get(flowSysId)) {
+                var triggerTable = fl.getValue('trigger_table') || '';
+
+                for (var j = 0; j < tables.length; j++) {
+                    if (tables[j].name === triggerTable) {
+                        this._createRelationship(flowEntityId, tables[j].sys_id, 'depends_on', snapshotId);
+                        count++;
+                    }
+                }
+            }
+        }
+        return count;
+    },
+
+    _getEntitiesByType: function(snapshotId, type) {
+        var entities = [];
+        var gr = new GlideRecord('x_1433041_applens_entity');
+        gr.addQuery('snapshot', snapshotId);
+        gr.addQuery('type', type);
+        gr.query();
+
+        while (gr.next()) {
+            entities.push({
+                sys_id: gr.getUniqueValue(),
+                name: gr.getValue('name'),
+                entity_sys_id: gr.getValue('entity_sys_id')
+            });
+        }
+        return entities;
+    },
+
+    _createRelationship: function(parentId, childId, relType, snapshotId) {
+        var gr = new GlideRecord('x_1433041_applens_relationship');
+        gr.initialize();
+        gr.setValue('parent', parentId);
+        gr.setValue('child', childId);
+        gr.setValue('relationship_type', relType);
+        gr.setValue('snapshot', snapshotId);
+        return gr.insert();
+    },
+
+    type: 'RelationshipMapper'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-05 12:33:50</sys_created_on>
+        <sys_id>96ab2e8d8f484e82a81f915a27731bf2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>RelationshipMapper</sys_name>
+        <sys_package display_value="AppLens" source="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AppLens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+        <sys_update_name>sys_script_include_96ab2e8d8f484e82a81f915a27731bf2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-05 12:33:50</sys_updated_on>
+    </sys_script_include>
+</record_update>

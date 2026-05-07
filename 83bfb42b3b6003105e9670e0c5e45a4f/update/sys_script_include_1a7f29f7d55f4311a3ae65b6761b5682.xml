@@ -1,18 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
-  <sys_script_include action="INSERT_OR_UPDATE">
-    <sys_id>1a7f29f7d55f4311a3ae65b6761b5682</sys_id>
-    <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
-    <sys_update_name>sys_script_include_1a7f29f7d55f4311a3ae65b6761b5682</sys_update_name>
-    <access>package_private</access>
-    <active>true</active>
-    <api_name>x_1433041_applens.GovernanceScanner</api_name>
-    <caller_access/>
-    <client_callable>false</client_callable>
-    <description>CMDB Governance Scanner. Detects missing owners, stale CIs, orphaned applications, incomplete metadata, and other governance violations in the CMDB.</description>
-    <mobile_callable>false</mobile_callable>
-    <name>GovernanceScanner</name>
-    <sandbox_callable>false</sandbox_callable>
-    <script><![CDATA[var GovernanceScanner = Class.create();
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_1433041_applens.GovernanceScanner</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>CMDB Governance Scanner. Detects missing owners, stale CIs, orphaned applications, incomplete metadata, and other governance violations in the CMDB.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>GovernanceScanner</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var GovernanceScanner = Class.create();
 GovernanceScanner.prototype = {
   initialize: function () {
     this.config = new AppLensConfigurationUtil();
@@ -119,6 +116,17 @@ GovernanceScanner.prototype = {
   type: 'GovernanceScanner'
 };
 ]]></script>
-    <sys_policy/>
-  </sys_script_include>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-06 09:39:53</sys_created_on>
+        <sys_id>1a7f29f7d55f4311a3ae65b6761b5682</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>GovernanceScanner</sys_name>
+        <sys_package display_value="AppLens" source="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AppLens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+        <sys_update_name>sys_script_include_1a7f29f7d55f4311a3ae65b6761b5682</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-06 09:39:53</sys_updated_on>
+    </sys_script_include>
 </record_update>

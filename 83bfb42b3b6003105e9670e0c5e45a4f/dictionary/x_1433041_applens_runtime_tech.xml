@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element active="false" attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="bb80632736724ff9822c3d033944a4f1" label="Runtime Technology Inventory" name="x_1433041_applens_runtime_tech" text_index="true" type="collection">
+        <element label="Runtime Version" max_length="100" name="runtime_version" type="string"/>
+        <element label="End of Support Date" max_length="40" name="end_of_support_date" type="glide_date"/>
+        <element choice="1" label="Runtime Type" mandatory="true" max_length="40" name="runtime_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="PHP" sequence="5" value="php"/>
+                <element inactive_on_update="false" label="Java / JDK" sequence="0" value="java"/>
+                <element inactive_on_update="false" label="Apache Tomcat" sequence="7" value="tomcat"/>
+                <element inactive_on_update="false" label="Apache HTTP" sequence="6" value="apache"/>
+                <element inactive_on_update="false" label="Other" sequence="12" value="other"/>
+                <element inactive_on_update="false" label="Ruby" sequence="4" value="ruby"/>
+                <element inactive_on_update="false" label=".NET / .NET Core" sequence="3" value="dotnet"/>
+                <element inactive_on_update="false" label="Kubernetes" sequence="11" value="kubernetes"/>
+                <element inactive_on_update="false" label="Python" sequence="2" value="python"/>
+                <element inactive_on_update="false" label="Node.js" sequence="1" value="nodejs"/>
+                <element inactive_on_update="false" label="Nginx" sequence="8" value="nginx"/>
+                <element inactive_on_update="false" label="Docker" sequence="10" value="docker"/>
+                <element inactive_on_update="false" label="IIS" sequence="9" value="iis"/>
+            </choice>
+        </element>
+        <element choice="3" default="unknown" label="Support Status" max_length="40" name="support_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Extended Support" sequence="1" value="extended_support"/>
+                <element inactive_on_update="false" label="Supported" sequence="0" value="supported"/>
+                <element inactive_on_update="false" label="Unknown" sequence="4" value="unknown"/>
+                <element inactive_on_update="false" label="End of Life" sequence="3" value="end_of_life"/>
+                <element inactive_on_update="false" label="End of Support" sequence="2" value="end_of_support"/>
+            </choice>
+        </element>
+        <element label="Detected Version Details" max_length="500" name="detected_version_details" type="string"/>
+        <element label="Configuration Item" mandatory="true" max_length="32" name="ci" reference="cmdb_ci" type="reference"/>
+        <element choice="3" default="low" label="Risk Level" max_length="40" name="risk_level" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="High" sequence="1" value="high"/>
+                <element inactive_on_update="false" label="Medium" sequence="2" value="medium"/>
+                <element inactive_on_update="false" label="Critical" sequence="0" value="critical"/>
+                <element inactive_on_update="false" label="Low" sequence="3" value="low"/>
+            </choice>
+        </element>
+        <index name="index">
+            <element name="ci"/>
+        </index>
+        <index name="index2">
+            <element name="risk_level"/>
+        </index>
+        <index name="index3">
+            <element name="support_status"/>
+        </index>
+    </element>
+</database>

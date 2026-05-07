@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="risk_type" table="x_1433041_applens_risk_finding" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>risk_type</element>
+            <name>x_1433041_applens_risk_finding</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-05-06 09:39:24</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>risk_type</sys_name>
+            <sys_package display_value="AppLens" source="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="AppLens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+            <sys_update_name>sys_choice_x_1433041_applens_risk_finding_risk_type</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-05-06 09:39:24</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>risk_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Stale Data</label>
+            <language>en</language>
+            <name>x_1433041_applens_risk_finding</name>
+            <sequence>0</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-05-06 10:40:14</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-05-06 10:40:14</sys_updated_on>
+            <value>stale_data</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>risk_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Unsupported Software</label>
+            <language>en</language>
+            <name>x_1433041_applens_risk_finding</name>
+            <sequence>1</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-05-06 10:40:14</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-05-06 10:40:14</sys_updated_on>
+            <value>unsupported_software</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>risk_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Missing Ownership</label>
+            <language>en</language>
+            <name>x_1433041_applens_risk_finding</name>
+            <sequence>2</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-05-06 10:40:14</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-05-06 10:40:14</sys_updated_on>
+            <value>missing_ownership</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>risk_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>High Criticality Exposure</label>
+            <language>en</language>
+            <name>x_1433041_applens_risk_finding</name>
+            <sequence>3</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-05-06 10:40:14</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-05-06 10:40:14</sys_updated_on>
+            <value>high_criticality_exposure</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>risk_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Excessive Dependencies</label>
+            <language>en</language>
+            <name>x_1433041_applens_risk_finding</name>
+            <sequence>4</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-05-06 10:40:14</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-05-06 10:40:14</sys_updated_on>
+            <value>excessive_dependencies</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>risk_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Incident Trend</label>
+            <language>en</language>
+            <name>x_1433041_applens_risk_finding</name>
+            <sequence>5</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-05-06 10:40:14</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-05-06 10:40:14</sys_updated_on>
+            <value>incident_trend</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>risk_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Outage History</label>
+            <language>en</language>
+            <name>x_1433041_applens_risk_finding</name>
+            <sequence>6</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-05-06 10:40:14</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-05-06 10:40:14</sys_updated_on>
+            <value>outage_history</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>risk_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Single Point of Failure</label>
+            <language>en</language>
+            <name>x_1433041_applens_risk_finding</name>
+            <sequence>7</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-05-06 10:40:14</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-05-06 10:40:14</sys_updated_on>
+            <value>single_point_of_failure</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>risk_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>No Redundancy</label>
+            <language>en</language>
+            <name>x_1433041_applens_risk_finding</name>
+            <sequence>8</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-05-06 10:40:14</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-05-06 10:40:14</sys_updated_on>
+            <value>no_redundancy</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>

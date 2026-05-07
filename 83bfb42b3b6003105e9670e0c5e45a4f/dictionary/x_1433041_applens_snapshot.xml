@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="5c68c56b3ba003105e9670e0c5e45a5e" label="AppLens Snapshot" max_length="40" name="x_1433041_applens_snapshot" type="collection">
+        <element default="0" label="Relationship Count" max_length="40" name="relationship_count" type="integer"/>
+        <element attributes="edge_encryption_enabled=true" choice="3" default="in_progress" label="Status" max_length="40" name="status" type="string">
+            <choice>
+                <element inactive_on_update="false" label="In Progress" sequence="0" value="in_progress"/>
+                <element inactive_on_update="false" label="Completed" sequence="1" value="completed"/>
+                <element inactive_on_update="false" label="Failed" sequence="2" value="failed"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" label="Description" max_length="500" name="description" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Version" mandatory="true" max_length="40" name="version" type="string"/>
+        <element default="0" label="Entity Count" max_length="40" name="entity_count" type="integer"/>
+        <element attributes="edge_encryption_enabled=true" label="Captured Date" max_length="40" name="captured_date" type="glide_date_time"/>
+        <element attributes="edge_encryption_enabled=true" label="Target Scope" max_length="100" name="target_scope" type="string"/>
+    </element>
+</database>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element active="false" attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="0aa200cf76234c8ba88b08f7043340f8" label="CI Relationship Intelligence" name="x_1433041_applens_ci_relationship" text_index="true" type="collection">
+        <element choice="3" default="pending" label="Validation Status" max_length="40" name="validation_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Validated" sequence="1" value="validated"/>
+                <element inactive_on_update="false" label="Pending" sequence="0" value="pending"/>
+                <element inactive_on_update="false" label="Rejected" sequence="2" value="rejected"/>
+                <element inactive_on_update="false" label="Expired" sequence="3" value="expired"/>
+            </choice>
+        </element>
+        <element choice="1" label="Discovery Source" max_length="40" name="discovery_source" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Inferred" sequence="0" value="inferred"/>
+                <element inactive_on_update="false" label="Discovery" sequence="1" value="discovery"/>
+                <element inactive_on_update="false" label="API Integration" sequence="4" value="api"/>
+                <element inactive_on_update="false" label="Manual" sequence="3" value="manual"/>
+                <element inactive_on_update="false" label="Service Mapping" sequence="2" value="service_mapping"/>
+            </choice>
+        </element>
+        <element default="50" label="Confidence Score" max_length="40" name="confidence_score" type="integer"/>
+        <element label="Source CI" mandatory="true" max_length="32" name="source_ci" reference="cmdb_ci" type="reference"/>
+        <element label="Last Validated" max_length="40" name="last_validated" type="glide_date_time"/>
+        <element label="Notes" max_length="1000" name="notes" type="string"/>
+        <element label="Target CI" mandatory="true" max_length="32" name="target_ci" reference="cmdb_ci" type="reference"/>
+        <element choice="1" label="Relationship Type" mandatory="true" max_length="40" name="relationship_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Uses" sequence="4" value="uses"/>
+                <element inactive_on_update="false" label="Hosted On" sequence="3" value="hosted_on"/>
+                <element inactive_on_update="false" label="Cluster Member" sequence="7" value="cluster_member"/>
+                <element inactive_on_update="false" label="Runs On" sequence="1" value="runs_on"/>
+                <element inactive_on_update="false" label="Connects To" sequence="2" value="connects_to"/>
+                <element inactive_on_update="false" label="Consumes API" sequence="6" value="consumes_api"/>
+                <element inactive_on_update="false" label="Provides Data To" sequence="5" value="provides_data_to"/>
+                <element inactive_on_update="false" label="Depends On" sequence="0" value="depends_on"/>
+            </choice>
+        </element>
+        <index name="index">
+            <element name="confidence_score"/>
+        </index>
+        <index name="index2">
+            <element name="source_ci"/>
+        </index>
+        <index name="index3">
+            <element name="target_ci"/>
+        </index>
+    </element>
+</database>

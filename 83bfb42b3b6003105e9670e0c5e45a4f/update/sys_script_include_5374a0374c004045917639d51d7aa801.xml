@@ -1,18 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
-  <sys_script_include action="INSERT_OR_UPDATE">
-    <sys_id>5374a0374c004045917639d51d7aa801</sys_id>
-    <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
-    <sys_update_name>sys_script_include_5374a0374c004045917639d51d7aa801</sys_update_name>
-    <access>package_private</access>
-    <active>true</active>
-    <api_name>x_1433041_applens.AppLensConfigurationUtil</api_name>
-    <caller_access/>
-    <client_callable>false</client_callable>
-    <description>Configuration utility for AppLens platform. Provides centralized access to scan thresholds, risk scoring weights, batch sizes, and CI class inclusion/exclusion settings.</description>
-    <mobile_callable>false</mobile_callable>
-    <name>AppLensConfigurationUtil</name>
-    <sandbox_callable>false</sandbox_callable>
-    <script><![CDATA[var AppLensConfigurationUtil = Class.create();
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_1433041_applens.AppLensConfigurationUtil</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Configuration utility for AppLens platform. Provides centralized access to scan thresholds, risk scoring weights, batch sizes, and CI class inclusion/exclusion settings.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>AppLensConfigurationUtil</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var AppLensConfigurationUtil = Class.create();
 AppLensConfigurationUtil.prototype = {
   initialize: function () {
     this.STALE_THRESHOLD_DAYS = 90;
@@ -62,6 +59,17 @@ AppLensConfigurationUtil.prototype = {
   type: 'AppLensConfigurationUtil'
 };
 ]]></script>
-    <sys_policy/>
-  </sys_script_include>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-06 09:39:53</sys_created_on>
+        <sys_id>5374a0374c004045917639d51d7aa801</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AppLensConfigurationUtil</sys_name>
+        <sys_package display_value="AppLens" source="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AppLens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+        <sys_update_name>sys_script_include_5374a0374c004045917639d51d7aa801</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-06 09:39:53</sys_updated_on>
+    </sys_script_include>
 </record_update>

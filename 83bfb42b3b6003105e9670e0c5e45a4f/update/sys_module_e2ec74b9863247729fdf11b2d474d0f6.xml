@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_module">
+    <sys_module action="INSERT_OR_UPDATE">
+        <content><![CDATA[(function() {
+    gs.info('AppLens Snapshot Cleanup: Starting cleanup of old snapshots...');
+
+    var maxSnapshotsToKeep = 10;
+    var daysToKeep = 30;
+
+    var cutoffDate = new GlideDateTime();
+    cutoffDate.addDaysLocalTime(-daysToKeep);
+
+    var gr = new GlideRecord('x_1433041_applens_snapshot');
+    gr.addQuery('captured_date', '<', cutoffDate.toString());
+    gr.addQuery('status', '!=', 'in_progress');
+    gr.orderBy('captured_date');
+    gr.query();
+
+    var deleteCount = 0;
+
+    while (gr.next()) {
+        var snapshotId = gr.getUniqueValue();
+
+        var relGr = new GlideRecord('x_1433041_applens_relationship');
+        relGr.addQuery('snapshot', snapshotId);
+        relGr.deleteMultiple();
+
+        var entGr = new GlideRecord('x_1433041_applens_entity');
+        entGr.addQuery('snapshot', snapshotId);
+        entGr.deleteMultiple();
+
+        gr.deleteRecord();
+        deleteCount++;
+    }
+
+    gs.info('AppLens Snapshot Cleanup: Removed ' + deleteCount + ' snapshots older than ' + daysToKeep + ' days.');
+})();
+]]></content>
+        <external_source>false</external_source>
+        <path>x_1433041_applens/x-1433041-app-lens/1.0.0/src/server/scheduled-scripts/snapshot-cleanup.js</path>
+        <sys_class_name>sys_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-05 12:43:32</sys_created_on>
+        <sys_id>e2ec74b9863247729fdf11b2d474d0f6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1433041_applens/x-1433041-app-lens/1.0.0/src/server/scheduled-scripts/snapshot-cleanup.js</sys_name>
+        <sys_package display_value="AppLens" source="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AppLens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+        <sys_update_name>sys_module_e2ec74b9863247729fdf11b2d474d0f6</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-05 12:43:32</sys_updated_on>
+    </sys_module>
+</record_update>

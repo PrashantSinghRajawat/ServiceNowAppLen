@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element active="false" attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="6f73a0f452eb4e1a910237f848606c0e" label="Discovery Gap Findings" name="x_1433041_applens_discovery_gap" text_index="true" type="collection">
+        <element label="Assigned To" max_length="32" name="assigned_to" reference="sys_user" type="reference"/>
+        <element choice="3" default="medium" label="Priority" max_length="40" name="priority" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Low" sequence="3" value="low"/>
+                <element inactive_on_update="false" label="Critical" sequence="0" value="critical"/>
+                <element inactive_on_update="false" label="Medium" sequence="2" value="medium"/>
+                <element inactive_on_update="false" label="High" sequence="1" value="high"/>
+            </choice>
+        </element>
+        <element label="Configuration Item" mandatory="true" max_length="32" name="ci" reference="cmdb_ci" type="reference"/>
+        <element choice="1" label="Issue Type" mandatory="true" max_length="40" name="issue_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="No Service Mapping" sequence="0" value="no_service_mapping"/>
+                <element inactive_on_update="false" label="No CI Classification" sequence="5" value="no_classification"/>
+                <element inactive_on_update="false" label="Partial Discovery" sequence="6" value="partial_discovery"/>
+                <element inactive_on_update="false" label="Incomplete Discovery Coverage" sequence="3" value="incomplete_discovery"/>
+                <element inactive_on_update="false" label="Missing Relationships" sequence="2" value="missing_relationships"/>
+                <element inactive_on_update="false" label="Stale Discovery Data" sequence="4" value="stale_discovery_data"/>
+                <element inactive_on_update="false" label="Unidentified Application" sequence="1" value="unidentified_application"/>
+            </choice>
+        </element>
+        <element choice="3" default="open" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="In Progress" sequence="1" value="in_progress"/>
+                <element inactive_on_update="false" label="Resolved" sequence="2" value="resolved"/>
+                <element inactive_on_update="false" label="Open" sequence="0" value="open"/>
+                <element inactive_on_update="false" label="Accepted Risk" sequence="3" value="accepted_risk"/>
+                <element inactive_on_update="false" label="False Positive" sequence="4" value="false_positive"/>
+            </choice>
+        </element>
+        <element label="Recommendation" max_length="2000" name="recommendation" type="string"/>
+        <element label="Detection Reason" max_length="2000" name="detection_reason" type="string"/>
+        <index name="index">
+            <element name="assigned_to"/>
+        </index>
+        <index name="index2">
+            <element name="ci"/>
+        </index>
+        <index name="index3">
+            <element name="issue_type"/>
+        </index>
+        <index name="index4">
+            <element name="status"/>
+        </index>
+    </element>
+</database>

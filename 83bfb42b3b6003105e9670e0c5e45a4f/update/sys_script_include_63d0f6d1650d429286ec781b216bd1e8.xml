@@ -1,18 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
-  <sys_script_include action="INSERT_OR_UPDATE">
-    <sys_id>63d0f6d1650d429286ec781b216bd1e8</sys_id>
-    <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
-    <sys_update_name>sys_script_include_63d0f6d1650d429286ec781b216bd1e8</sys_update_name>
-    <access>package_private</access>
-    <active>true</active>
-    <api_name>x_1433041_applens.RiskScoringEngine</api_name>
-    <caller_access/>
-    <client_callable>false</client_callable>
-    <description>Operational Risk Scoring Engine. Calculates dynamic risk scores based on staleness, unsupported software, missing ownership, dependency count, and incident trends.</description>
-    <mobile_callable>false</mobile_callable>
-    <name>RiskScoringEngine</name>
-    <sandbox_callable>false</sandbox_callable>
-    <script><![CDATA[var RiskScoringEngine = Class.create();
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_1433041_applens.RiskScoringEngine</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Operational Risk Scoring Engine. Calculates dynamic risk scores based on staleness, unsupported software, missing ownership, dependency count, and incident trends.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>RiskScoringEngine</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var RiskScoringEngine = Class.create();
 RiskScoringEngine.prototype = {
   initialize: function () {
     this.config = new AppLensConfigurationUtil();
@@ -151,6 +148,17 @@ RiskScoringEngine.prototype = {
   type: 'RiskScoringEngine'
 };
 ]]></script>
-    <sys_policy/>
-  </sys_script_include>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-06 09:39:53</sys_created_on>
+        <sys_id>63d0f6d1650d429286ec781b216bd1e8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>RiskScoringEngine</sys_name>
+        <sys_package display_value="AppLens" source="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AppLens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+        <sys_update_name>sys_script_include_63d0f6d1650d429286ec781b216bd1e8</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-06 09:39:53</sys_updated_on>
+    </sys_script_include>
 </record_update>

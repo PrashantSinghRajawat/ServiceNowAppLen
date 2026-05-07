@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_module">
+    <sys_module action="INSERT_OR_UPDATE">
+        <content><![CDATA[import { gs, GlideRecord, GlideDateTime } from "@servicenow/glide";
+import { RESTAPIRequest, RESTAPIResponse } from "@servicenow/glide/sn_ws_int";
+import { MetadataAggregator } from "@servicenow/glide/x_1433041_applens";
+import { RelationshipMapper } from "@servicenow/glide/x_1433041_applens";
+import { ImpactAnalyzer } from "@servicenow/glide/x_1433041_applens";
+
+export function getEntities(request, response) {
+    var snapshotId = request.queryParams.snapshot_id;
+    var typeFilter = request.queryParams.type_filter;
+
+    var gr = new GlideRecord('x_1433041_applens_entity');
+    if (snapshotId) {
+        gr.addQuery('snapshot', snapshotId);
+    }
+    if (typeFilter) {
+        gr.addQuery('type', typeFilter);
+    }
+    gr.orderBy('name');
+    gr.query();
+
+    var entities = [];
+    while (gr.next()) {
+        entities.push({
+            sys_id: gr.getUniqueValue(),
+            name: gr.getValue('name'),
+            type: gr.getValue('type'),
+            entity_sys_id: gr.getValue('entity_sys_id'),
+            scope: gr.getValue('scope'),
+            risk_score: parseInt(gr.getValue('risk_score') || '0', 10),
+            dependency_count: parseInt(gr.getValue('dependency_count') || '0', 10),
+            description: gr.getValue('description')
+        });
+    }
+
+    response.setStatus(200);
+    response.setBody({ result: entities });
+}
+
+export function getGraph(request, response) {
+    var snapshotId = request.queryParams.snapshot_id;
+
+    var nodes = [];
+    var edges = [];
+
+    var entityGr = new GlideRecord('x_1433041_applens_entity');
+    if (snapshotId) {
+        entityGr.addQuery('snapshot', snapshotId);
+    }
+    entityGr.query();
+
+    while (entityGr.next()) {
+        nodes.push({
+            id: entityGr.getUniqueValue(),
+            name: entityGr.getValue('name'),
+            type: entityGr.getValue('type'),
+            risk_score: parseInt(entityGr.getValue('risk_score') || '0', 10)
+        });
+    }
+
+    var relGr = new GlideRecord('x_1433041_applens_relationship');
+    if (snapshotId) {
+        relGr.addQuery('snapshot', snapshotId);
+    }
+    relGr.query();
+
+    while (relGr.next()) {
+        edges.push({
+            source: relGr.getValue('parent'),
+            target: relGr.getValue('child'),
+            relationship_type: relGr.getValue('relationship_type')
+        });
+    }
+
+    response.setStatus(200);
+    response.setBody({ result: { nodes: nodes, edges: edges } });
+}
+
+export function getImpact(request, response) {
+    var entityId = request.pathParams.entity_id;
+    var snapshotId = request.queryParams.snapshot_id;
+
+    var analyzer = new ImpactAnalyzer();
+    var result = analyzer.analyzeImpact(entityId, snapshotId);
+
+    response.setStatus(200);
+    response.setBody({ result: JSON.parse(result) });
+}
+
+export function getSnapshots(request, response) {
+    var gr = new GlideRecord('x_1433041_applens_snapshot');
+    gr.addQuery('status', 'completed');
+    gr.orderByDesc('captured_date');
+    gr.query();
+
+    var snapshots = [];
+    while (gr.next()) {
+        snapshots.push({
+            sys_id: gr.getUniqueValue(),
+            version: gr.getValue('version'),
+            captured_date: gr.getValue('captured_date'),
+            entity_count: parseInt(gr.getValue('entity_count') || '0', 10),
+            relationship_count: parseInt(gr.getValue('relationship_count') || '0', 10),
+            target_scope: gr.getValue('target_scope'),
+            status: gr.getValue('status')
+        });
+    }
+
+    response.setStatus(200);
+    response.setBody({ result: snapshots });
+}
+
+export function triggerScan(request, response) {
+    var body = request.body.data;
+    var scopeId = body.scope_id;
+    var version = body.version;
+
+    if (!scopeId) {
+        response.setStatus(400);
+        response.setBody({ error: 'scope_id is required' });
+        return;
+    }
+
+    // Auto-generate a meaningful version name if not provided
+    if (!version) {
+        var scopeName = '';
+        var scopeGr = new GlideRecord('sys_scope');
+        if (scopeGr.get(scopeId)) {
+            scopeName = scopeGr.getValue('scope') || scopeGr.getValue('name') || '';
+        }
+
+        var now = new GlideDateTime();
+        var dateStr = now.getDate().toString().substring(0, 10);
+        var timeStr = now.getTime().toString().substring(0, 5).replace(':', '');
+
+        // Count existing snapshots for this scope to create an incrementing number
+        var countGr = new GlideRecord('x_1433041_applens_snapshot');
+        countGr.addQuery('target_scope', scopeId);
+        countGr.query();
+        var scanNumber = countGr.getRowCount() + 1;
+
+        if (scopeName) {
+            version = scopeName + ' #' + scanNumber + ' (' + dateStr + ')';
+        } else {
+            version = 'scan-' + scanNumber + ' (' + dateStr + ' ' + timeStr + ')';
+        }
+    }
+
+    var aggregator = new MetadataAggregator();
+    var mapper = new RelationshipMapper();
+    var analyzer = new ImpactAnalyzer();
+
+    var snapshotId = aggregator.createSnapshot(scopeId, version);
+    aggregator.scanAll(scopeId, snapshotId);
+    mapper.mapAll(snapshotId);
+    analyzer.calculateRiskScores(snapshotId);
+    aggregator.completeSnapshot(snapshotId, 'completed');
+
+    // Read counts directly from the snapshot record for reliable values
+    var entityCount = 0;
+    var relationshipCount = 0;
+    var snapGr = new GlideRecord('x_1433041_applens_snapshot');
+    if (snapGr.get(snapshotId)) {
+        entityCount = parseInt(snapGr.getValue('entity_count') || '0', 10);
+        relationshipCount = parseInt(snapGr.getValue('relationship_count') || '0', 10);
+    }
+
+    response.setStatus(200);
+    response.setBody({
+        result: {
+            snapshot_id: snapshotId,
+            entities_found: entityCount,
+            relationships_mapped: relationshipCount,
+            version: version,
+            status: 'completed'
+        }
+    });
+}
+]]></content>
+        <external_source>false</external_source>
+        <path>x_1433041_applens/x-1433041-app-lens/1.0.0/src/server/rest-handlers.js</path>
+        <sys_class_name>sys_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-05 12:33:49</sys_created_on>
+        <sys_id>ae7a9c9a4eec4c09b7a5f89d844ed9c2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1433041_applens/x-1433041-app-lens/1.0.0/src/server/rest-handlers.js</sys_name>
+        <sys_package display_value="AppLens" source="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AppLens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+        <sys_update_name>sys_module_ae7a9c9a4eec4c09b7a5f89d844ed9c2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-05 12:33:49</sys_updated_on>
+    </sys_module>
+</record_update>

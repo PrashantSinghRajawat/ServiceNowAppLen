@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysauto_script">
+    <sysauto_script action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <advanced>false</advanced>
+        <business_calendar/>
+        <condition/>
+        <conditional>false</conditional>
+        <entered_run_end/>
+        <entered_run_start/>
+        <entered_time>1970-01-01 03:00:00</entered_time>
+        <max_drift/>
+        <name>AppLens Weekly Snapshot Cleanup</name>
+        <offset/>
+        <offset_type>0</offset_type>
+        <repeat_every/>
+        <run_as/>
+        <run_as_tz/>
+        <run_dayofmonth>1</run_dayofmonth>
+        <run_dayofweek>1</run_dayofweek>
+        <run_daysofweek>7</run_daysofweek>
+        <run_end/>
+        <run_month>1</run_month>
+        <run_period/>
+        <run_start>2026-05-06 10:38:56</run_start>
+        <run_time>1969-12-31 21:30:00</run_time>
+        <run_type>weekly</run_type>
+        <run_weekinmonth>1</run_weekinmonth>
+        <script><![CDATA[(function() {
+    gs.info('AppLens Snapshot Cleanup: Starting cleanup of old snapshots...');
+
+    var maxSnapshotsToKeep = 10;
+    var daysToKeep = 30;
+
+    var cutoffDate = new GlideDateTime();
+    cutoffDate.addDaysLocalTime(-daysToKeep);
+
+    var gr = new GlideRecord('x_1433041_applens_snapshot');
+    gr.addQuery('captured_date', '<', cutoffDate.toString());
+    gr.addQuery('status', '!=', 'in_progress');
+    gr.orderBy('captured_date');
+    gr.query();
+
+    var deleteCount = 0;
+
+    while (gr.next()) {
+        var snapshotId = gr.getUniqueValue();
+
+        var relGr = new GlideRecord('x_1433041_applens_relationship');
+        relGr.addQuery('snapshot', snapshotId);
+        relGr.deleteMultiple();
+
+        var entGr = new GlideRecord('x_1433041_applens_entity');
+        entGr.addQuery('snapshot', snapshotId);
+        entGr.deleteMultiple();
+
+        gr.deleteRecord();
+        deleteCount++;
+    }
+
+    gs.info('AppLens Snapshot Cleanup: Removed ' + deleteCount + ' snapshots older than ' + daysToKeep + ' days.');
+})();
+]]></script>
+        <sys_class_name>sysauto_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-05 12:43:36</sys_created_on>
+        <sys_id>b0a442bf7ad041738d057ab4fcb8bd43</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AppLens Weekly Snapshot Cleanup</sys_name>
+        <sys_package display_value="AppLens" source="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AppLens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+        <sys_update_name>sysauto_script_b0a442bf7ad041738d057ab4fcb8bd43</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-05 12:43:36</sys_updated_on>
+        <time_zone/>
+        <upgrade_safe>false</upgrade_safe>
+    </sysauto_script>
+</record_update>

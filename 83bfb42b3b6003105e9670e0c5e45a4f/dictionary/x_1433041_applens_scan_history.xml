@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element active="false" attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="22b4b581a484426484f934d9be9021e7" label="Intelligence Scan History" name="x_1433041_applens_scan_history" text_index="true" type="collection">
+        <element label="Completed On" max_length="40" name="completed_on" type="glide_date_time"/>
+        <element label="Error Message" max_length="4000" name="error_message" type="string"/>
+        <element label="Duration" max_length="20" name="duration" type="glide_duration"/>
+        <element label="Initiated By" max_length="32" name="initiated_by" reference="sys_user" type="reference"/>
+        <element label="Started On" mandatory="true" max_length="40" name="started_on" type="glide_date_time"/>
+        <element default="0" label="Findings Created" max_length="40" name="findings_created" type="integer"/>
+        <element choice="3" default="running" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Failed" sequence="2" value="failed"/>
+                <element inactive_on_update="false" label="Completed" sequence="1" value="completed"/>
+                <element inactive_on_update="false" label="Partial Completion" sequence="4" value="partial"/>
+                <element inactive_on_update="false" label="Cancelled" sequence="3" value="cancelled"/>
+                <element inactive_on_update="false" label="Running" sequence="0" value="running"/>
+            </choice>
+        </element>
+        <element choice="1" label="Scan Type" mandatory="true" max_length="40" name="scan_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Full Intelligence Scan" sequence="6" value="full_scan"/>
+                <element inactive_on_update="false" label="Runtime Technology Analysis" sequence="1" value="runtime_analysis"/>
+                <element inactive_on_update="false" label="Dependency Analysis" sequence="3" value="dependency_analysis"/>
+                <element inactive_on_update="false" label="CMDB Quality Analysis" sequence="0" value="cmdb_quality"/>
+                <element inactive_on_update="false" label="Risk Scoring" sequence="5" value="risk_scoring"/>
+                <element inactive_on_update="false" label="Discovery Gap Analysis" sequence="4" value="discovery_gap"/>
+                <element inactive_on_update="false" label="Relationship Inference" sequence="7" value="relationship_inference"/>
+                <element inactive_on_update="false" label="Shadow IT Detection" sequence="2" value="shadow_it"/>
+            </choice>
+        </element>
+        <element default="0" label="Records Processed" max_length="40" name="records_processed" type="integer"/>
+        <element label="Scan Parameters" max_length="2000" name="scan_parameters" type="string"/>
+        <index name="index">
+            <element name="initiated_by"/>
+        </index>
+        <index name="index2">
+            <element name="scan_type"/>
+        </index>
+        <index name="index3">
+            <element name="started_on"/>
+        </index>
+        <index name="index4">
+            <element name="status"/>
+        </index>
+    </element>
+</database>

@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
-  <sys_security_acl_role action="INSERT_OR_UPDATE">
-    <sys_id>b6b0e6a851ef4e7e97719b4c4615a72c</sys_id>
-    <sys_scope display_value="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
-    <sys_update_name>sys_security_acl_role_b6b0e6a851ef4e7e97719b4c4615a72c</sys_update_name>
-    <sys_security_acl>bc8052fcf1f44d5e94ef753f853274ca</sys_security_acl>
-    <sys_user_role name="x_1433041_applens.operator">1352e31a249d4ba08e1850cc60a16727</sys_user_role>
-  </sys_security_acl_role>
+    <sys_security_acl_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-06 09:39:57</sys_created_on>
+        <sys_id>b6b0e6a851ef4e7e97719b4c4615a72c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1433041_applens_runtime_tech.</sys_name>
+        <sys_package display_value="AppLens" source="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AppLens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+        <sys_security_acl display_value="x_1433041_applens_runtime_tech">bc8052fcf1f44d5e94ef753f853274ca</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_b6b0e6a851ef4e7e97719b4c4615a72c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-06 09:39:57</sys_updated_on>
+        <sys_user_role display_value="x_1433041_applens.operator" name="x_1433041_applens.operator">1352e31a249d4ba08e1850cc60a16727</sys_user_role>
+    </sys_security_acl_role>
 </record_update>

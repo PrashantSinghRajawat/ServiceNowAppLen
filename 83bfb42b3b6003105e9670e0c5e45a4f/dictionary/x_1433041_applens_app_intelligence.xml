@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element active="false" attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="711eb6f6becd4a93984109e4b5069927" label="Application Intelligence" name="x_1433041_applens_app_intelligence" text_index="true" type="collection">
+        <element label="Shadow IT Indicator" max_length="40" name="shadow_it_indicator" type="boolean"/>
+        <element label="Last Discovered" max_length="40" name="last_discovered" type="glide_date_time"/>
+        <element choice="1" label="Environment" max_length="40" name="environment" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Testing" sequence="3" value="testing"/>
+                <element inactive_on_update="false" label="Production" sequence="0" value="production"/>
+                <element inactive_on_update="false" label="Disaster Recovery" sequence="4" value="disaster_recovery"/>
+                <element inactive_on_update="false" label="Staging" sequence="1" value="staging"/>
+                <element inactive_on_update="false" label="Development" sequence="2" value="development"/>
+            </choice>
+        </element>
+        <element label="Application Name" mandatory="true" max_length="200" name="application_name" type="string"/>
+        <element choice="1" label="Criticality" max_length="40" name="criticality" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Critical" sequence="0" value="critical"/>
+                <element inactive_on_update="false" label="High" sequence="1" value="high"/>
+                <element inactive_on_update="false" label="Medium" sequence="2" value="medium"/>
+                <element inactive_on_update="false" label="Low" sequence="3" value="low"/>
+            </choice>
+        </element>
+        <element label="Last Activity" max_length="40" name="last_activity" type="glide_date_time"/>
+        <element label="Business Service" max_length="32" name="business_service" reference="cmdb_ci_service" type="reference"/>
+        <element choice="1" label="Lifecycle Status" max_length="40" name="lifecycle_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Planned" sequence="1" value="planned"/>
+                <element inactive_on_update="false" label="Unknown" sequence="4" value="unknown"/>
+                <element inactive_on_update="false" label="Active" sequence="0" value="active"/>
+                <element inactive_on_update="false" label="Retired" sequence="3" value="retired"/>
+                <element inactive_on_update="false" label="Retiring" sequence="2" value="retiring"/>
+            </choice>
+        </element>
+        <element default="100" label="Health Score" max_length="40" name="health_score" type="integer"/>
+        <element label="Operational Notes" max_length="4000" name="operational_notes" type="string"/>
+        <element label="Technology Stack" max_length="500" name="technology_stack" type="string"/>
+        <element default="0" label="Risk Score" max_length="40" name="risk_score" type="integer"/>
+        <element label="Configuration Item" max_length="32" name="cmdb_ci" reference="cmdb_ci" type="reference"/>
+        <element label="Stale Indicator" max_length="40" name="stale_indicator" type="boolean"/>
+        <element label="Owner" max_length="32" name="owner" reference="sys_user" type="reference"/>
+        <index name="index">
+            <element name="application_name"/>
+        </index>
+        <index name="index2">
+            <element name="business_service"/>
+        </index>
+        <index name="index3">
+            <element name="cmdb_ci"/>
+        </index>
+        <index name="index4">
+            <element name="owner"/>
+        </index>
+        <index name="index5">
+            <element name="risk_score"/>
+        </index>
+        <index name="index6">
+            <element name="stale_indicator"/>
+        </index>
+    </element>
+</database>

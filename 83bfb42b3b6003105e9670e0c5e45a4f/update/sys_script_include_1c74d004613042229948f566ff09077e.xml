@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_1433041_applens.MetadataAggregator</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Scans application metadata (tables, script includes, flows) and creates entity records in AppLens</description>
+        <mobile_callable>false</mobile_callable>
+        <name>MetadataAggregator</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var MetadataAggregator = Class.create();
+MetadataAggregator.prototype = {
+    initialize: function() {},
+
+    createSnapshot: function(scopeId, version) {
+        var gr = new GlideRecord('x_1433041_applens_snapshot');
+        gr.initialize();
+        gr.setValue('version', version || 'v1.0');
+        gr.setValue('captured_date', new GlideDateTime().toString());
+        gr.setValue('status', 'in_progress');
+        gr.setValue('target_scope', scopeId);
+        gr.setValue('description', 'Metadata scan for scope: ' + scopeId);
+        return gr.insert();
+    },
+
+    scanAll: function(scopeId, snapshotId) {
+        var total = 0;
+        total += this._scanTables(scopeId, snapshotId);
+        total += this._scanScriptIncludes(scopeId, snapshotId);
+        total += this._scanFlows(scopeId, snapshotId);
+
+        var snap = new GlideRecord('x_1433041_applens_snapshot');
+        if (snap.get(snapshotId)) {
+            snap.setValue('entity_count', total);
+            snap.update();
+        }
+
+        return { total: total };
+    },
+
+    completeSnapshot: function(snapshotId, status) {
+        var gr = new GlideRecord('x_1433041_applens_snapshot');
+        if (gr.get(snapshotId)) {
+            gr.setValue('status', status || 'completed');
+            gr.update();
+        }
+    },
+
+    _scanTables: function(scopeId, snapshotId) {
+        var count = 0;
+        var gr = new GlideRecord('sys_db_object');
+        gr.addQuery('sys_scope', scopeId);
+        gr.query();
+
+        while (gr.next()) {
+            this._createEntity(gr.getValue('name'), 'table', gr.getUniqueValue(), scopeId, snapshotId, gr.getValue('label'));
+            count++;
+        }
+        return count;
+    },
+
+    _scanScriptIncludes: function(scopeId, snapshotId) {
+        var count = 0;
+        var gr = new GlideRecord('sys_script_include');
+        gr.addQuery('sys_scope', scopeId);
+        gr.query();
+
+        while (gr.next()) {
+            this._createEntity(gr.getValue('name'), 'script_include', gr.getUniqueValue(), scopeId, snapshotId, gr.getValue('description'));
+            count++;
+        }
+        return count;
+    },
+
+    _scanFlows: function(scopeId, snapshotId) {
+        var count = 0;
+        var gr = new GlideRecord('sys_hub_flow');
+        gr.addQuery('sys_scope', scopeId);
+        gr.query();
+
+        while (gr.next()) {
+            this._createEntity(gr.getValue('name'), 'flow', gr.getUniqueValue(), scopeId, snapshotId, gr.getValue('description'));
+            count++;
+        }
+        return count;
+    },
+
+    _createEntity: function(name, type, entitySysId, scopeId, snapshotId, description) {
+        var gr = new GlideRecord('x_1433041_applens_entity');
+        gr.initialize();
+        gr.setValue('name', name);
+        gr.setValue('type', type);
+        gr.setValue('entity_sys_id', entitySysId);
+        gr.setValue('scope', scopeId);
+        gr.setValue('snapshot', snapshotId);
+        gr.setValue('last_updated', new GlideDateTime().toString());
+        gr.setValue('description', description || '');
+        gr.setValue('risk_score', 0);
+        gr.setValue('dependency_count', 0);
+        return gr.insert();
+    },
+
+    type: 'MetadataAggregator'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-05 12:33:49</sys_created_on>
+        <sys_id>1c74d004613042229948f566ff09077e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>MetadataAggregator</sys_name>
+        <sys_package display_value="AppLens" source="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AppLens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+        <sys_update_name>sys_script_include_1c74d004613042229948f566ff09077e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-05 12:33:49</sys_updated_on>
+    </sys_script_include>
+</record_update>

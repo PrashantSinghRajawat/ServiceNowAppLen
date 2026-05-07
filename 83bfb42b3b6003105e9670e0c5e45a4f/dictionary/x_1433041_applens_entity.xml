@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="e068c56b3ba003105e9670e0c5e45ade" label="AppLens Entity" max_length="40" name="x_1433041_applens_entity" type="collection">
+        <element attributes="edge_encryption_enabled=true" label="Description" max_length="1000" name="description" type="string"/>
+        <element attributes="edge_encryption_enabled=true" choice="3" label="Entity Type" mandatory="true" max_length="40" name="type" type="string">
+            <choice>
+                <element inactive_on_update="false" label="Flow" sequence="2" value="flow"/>
+                <element inactive_on_update="false" label="Script Include" sequence="1" value="script_include"/>
+                <element inactive_on_update="false" label="Business Rule" sequence="3" value="business_rule"/>
+                <element inactive_on_update="false" label="Table" sequence="0" value="table"/>
+            </choice>
+        </element>
+        <element attributes="encode_utf8=false" label="Snapshot" max_length="32" name="snapshot" reference="x_1433041_applens_snapshot" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" label="Last Updated" max_length="40" name="last_updated" type="glide_date_time"/>
+        <element attributes="edge_encryption_enabled=true" display="true" label="Name" mandatory="true" max_length="255" name="name" type="string"/>
+        <element default="0" label="Dependency Count" max_length="40" name="dependency_count" type="integer"/>
+        <element attributes="edge_encryption_enabled=true" label="Scope" max_length="100" name="scope" type="string"/>
+        <element default="0" label="Risk Score" max_length="40" name="risk_score" type="integer"/>
+        <element attributes="edge_encryption_enabled=true" label="Entity Sys ID" mandatory="true" max_length="32" name="entity_sys_id" type="string"/>
+        <index name="index">
+            <element name="snapshot"/>
+        </index>
+    </element>
+</database>

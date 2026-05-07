@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_1433041_applens.ImpactAnalyzer</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description>Calculates risk scores and performs impact analysis for entities based on their dependency graph</description>
+        <mobile_callable>false</mobile_callable>
+        <name>ImpactAnalyzer</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var ImpactAnalyzer = Class.create();
+ImpactAnalyzer.prototype = {
+    initialize: function() {},
+
+    calculateRiskScores: function(snapshotId) {
+        var gr = new GlideRecord('x_1433041_applens_entity');
+        gr.addQuery('snapshot', snapshotId);
+        gr.query();
+
+        while (gr.next()) {
+            var entityId = gr.getUniqueValue();
+            var depCount = this._countDependencies(entityId);
+            gr.setValue('risk_score', depCount);
+            gr.setValue('dependency_count', depCount);
+            gr.update();
+        }
+    },
+
+    analyzeImpact: function(entitySysId, snapshotId) {
+        var entity = this._getEntity(entitySysId);
+        if (!entity) {
+            return JSON.stringify({ error: 'Entity not found' });
+        }
+
+        var directDependents = this._getDirectDependents(entitySysId);
+        var indirectDependents = this._getIndirectDependents(entitySysId, [entitySysId]);
+        var riskScore = directDependents.length + indirectDependents.length;
+        var riskLevel = this._getRiskLevel(riskScore);
+
+        return JSON.stringify({
+            entity: { name: entity.name, type: entity.type },
+            directDependents: directDependents,
+            indirectDependents: indirectDependents,
+            riskScore: riskScore,
+            riskLevel: riskLevel,
+            totalImpact: directDependents.length + indirectDependents.length
+        });
+    },
+
+    _getEntity: function(entitySysId) {
+        var gr = new GlideRecord('x_1433041_applens_entity');
+        if (gr.get(entitySysId)) {
+            return {
+                sys_id: gr.getUniqueValue(),
+                name: gr.getValue('name'),
+                type: gr.getValue('type')
+            };
+        }
+        return null;
+    },
+
+    _getDirectDependents: function(entitySysId) {
+        var dependents = [];
+        var gr = new GlideRecord('x_1433041_applens_relationship');
+        gr.addQuery('child', entitySysId);
+        gr.query();
+
+        while (gr.next()) {
+            var parent = new GlideRecord('x_1433041_applens_entity');
+            if (parent.get(gr.getValue('parent'))) {
+                dependents.push({
+                    name: parent.getValue('name'),
+                    type: parent.getValue('type'),
+                    relationship_type: gr.getValue('relationship_type')
+                });
+            }
+        }
+        return dependents;
+    },
+
+    _getIndirectDependents: function(entitySysId, visited) {
+        var indirects = [];
+        var directParents = this._getParentIds(entitySysId);
+
+        for (var i = 0; i < directParents.length; i++) {
+            var parentId = directParents[i];
+            if (visited.indexOf(parentId) === -1) {
+                visited.push(parentId);
+                var grandParents = this._getParentIds(parentId);
+                for (var j = 0; j < grandParents.length; j++) {
+                    if (visited.indexOf(grandParents[j]) === -1) {
+                        visited.push(grandParents[j]);
+                        var entity = this._getEntity(grandParents[j]);
+                        if (entity) {
+                            indirects.push(entity);
+                        }
+                    }
+                }
+            }
+        }
+        return indirects;
+    },
+
+    _getParentIds: function(childId) {
+        var parents = [];
+        var gr = new GlideRecord('x_1433041_applens_relationship');
+        gr.addQuery('child', childId);
+        gr.query();
+
+        while (gr.next()) {
+            parents.push(gr.getValue('parent'));
+        }
+        return parents;
+    },
+
+    _countDependencies: function(entityId) {
+        var ga = new GlideAggregate('x_1433041_applens_relationship');
+        ga.addQuery('child', entityId);
+        ga.addAggregate('COUNT');
+        ga.query();
+
+        if (ga.next()) {
+            return parseInt(ga.getAggregate('COUNT'), 10);
+        }
+        return 0;
+    },
+
+    _getRiskLevel: function(score) {
+        if (score <= 2) return 'low';
+        if (score <= 5) return 'medium';
+        if (score <= 10) return 'high';
+        return 'critical';
+    },
+
+    type: 'ImpactAnalyzer'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-05 12:33:50</sys_created_on>
+        <sys_id>9f925b41d3834c0db4c3546ff0f4a4be</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ImpactAnalyzer</sys_name>
+        <sys_package display_value="AppLens" source="x_1433041_applens">83bfb42b3b6003105e9670e0c5e45a4f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AppLens">83bfb42b3b6003105e9670e0c5e45a4f</sys_scope>
+        <sys_update_name>sys_script_include_9f925b41d3834c0db4c3546ff0f4a4be</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-05 12:33:50</sys_updated_on>
+    </sys_script_include>
+</record_update>
